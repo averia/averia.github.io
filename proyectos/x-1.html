@@ -117,7 +117,7 @@
 
               // Draw Hour Hand (rotates with face)
               ctx.save();
-              var relativeHrsAngle = (hrs / 12) * 2 * Math.PI - Math.PI / 2;
+              var relativeHrsAngle = (hrs / 12) * 2 * Math.PI;   // las agujas se dibujan apuntando hacia arriba (12 h)
               ctx.rotate(relativeHrsAngle);
               ctx.beginPath();
               ctx.moveTo(-4, 10);
@@ -132,7 +132,7 @@
 
               // Draw Minute Hand (rotates with face)
               ctx.save();
-              var relativeMinAngle = (min / 60) * 2 * Math.PI - Math.PI / 2;
+              var relativeMinAngle = (min / 60) * 2 * Math.PI;
               ctx.rotate(relativeMinAngle);
               ctx.beginPath();
               ctx.moveTo(-3, 15);
