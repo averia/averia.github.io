@@ -5,6 +5,8 @@
 <title>Hz</title>
 <link href="../gb.css" rel="stylesheet" type="text/css" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="hz-tono.css" rel="stylesheet" type="text/css" />
+<script src="hz-tono.js" charset="utf-8" defer></script>
 </head>
 
 <body>
@@ -27,6 +29,31 @@
       <p class="texto">Visualizador de espectro auditivo. Va de 0 Hz hasta 26 kHz.</p>
       <br />
       <p class="text">Producido gracias a las ayudas a la creaci&oacute;n en artes visuales de la Comunidad de Madrid.</p>
+    </td>
+  </tr>
+  <tr>
+    <td bgcolor="#FFFFFF">
+      <div class="tono">
+        <p class="titulo">&iquest;Hasta d&oacute;nde oyes?</p>
+        <p class="texto">Baja el volumen de tu dispositivo, enciende el sonido y sube el volumen poco a poco hasta o&iacute;r el tono con comodidad. Mueve el puntero (o arrastra el dedo) hacia la derecha para subir la frecuencia.</p>
+        <div class="tono-controles">
+          <button type="button" id="tono-audio" aria-pressed="false" aria-label="Encender el sonido">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5 6 9H2v6h4l5 4V5z" />
+              <path class="mudo" d="m23 9-6 6M17 9l6 6" />
+              <path class="ondas" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
+            </svg>
+          </button>
+          <span id="tono-estado" class="text">Sonido apagado</span>
+        </div>
+        <div id="tono-pad" role="slider" tabindex="0" aria-label="Frecuencia del tono en hercios" aria-valuemin="0" aria-valuemax="40000" aria-valuenow="1000">
+          <canvas id="tono-onda"></canvas>
+          <span id="tono-hz">1000 Hz</span>
+        </div>
+        <div class="tono-escala"><span>0 Hz</span><span>10000</span><span>20000</span><span>30000</span><span>40000 Hz</span></div>
+        <p id="tono-aviso" class="texto" role="status"></p>
+        <p class="text">Es un experimento orientativo, no una prueba m&eacute;dica. El o&iacute;do humano llega, como mucho, a unos 20000 Hz, y ese l&iacute;mite suele bajar con la edad. Los altavoces, auriculares (sobre todo Bluetooth) y el sistema pueden no reproducir las frecuencias muy graves o muy agudas: no o&iacute;r un tono no significa por s&iacute; solo que haya p&eacute;rdida de audici&oacute;n. Si te preocupa tu o&iacute;do, consulta a un especialista.</p>
+      </div>
     </td>
   </tr>
   <tr>
