@@ -16,6 +16,7 @@ function formatear(total) {
 }
 
 function mostrarAviso(texto) {
+  if (!aviso) return; // en el menú solo se muestra el contador
   aviso.textContent = texto;
   aviso.hidden = !texto;
 }

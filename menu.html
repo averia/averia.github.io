@@ -48,6 +48,33 @@
   </script>
   <link href="gb.css" rel="stylesheet" type="text/css" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css?family=Jaldi:700&display=swap" rel="stylesheet">
+  <style type="text/css">
+    #contador {
+      display: inline-block;
+      min-width: 8.5em; /* evita que el menú se mueva al cambiar las cifras */
+      padding: 1px 6px;
+      margin-right: 10px;
+      background: #000;
+      color: #4ff;
+      font: 700 15px/20px 'Jaldi', sans-serif;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      white-space: nowrap;
+    }
+    /* En el móvil comparte fila con la @ para que el menú no crezca */
+    @media only screen and (max-width: 650px) {
+      #form th.celda-contador {
+        position: absolute;
+        left: 6px;
+        top: 66px;
+        width: auto !important;
+        margin: 0;
+      }
+      #contador { font-size: 13px; margin: 0; }
+    }
+  </style>
+  <script type="module" src="contador/counter.js"></script>
 </head>
 
 <body class="menu-body">
@@ -55,6 +82,7 @@
     <div align="center">
       <table border="0" align="center">
         <tr>
+          <th scope="col" class="celda-contador"><span id="contador">–:–:–:–:–</span></th>
           <th align="left" scope="col">
             <a href="#" onclick="navigateProjects(-1); return false;" class="Estilo1" style="text-decoration:none;">&larr;</a>
             <select name="proyectos2" id="proyectos2" size="1" class="Estilo1"
