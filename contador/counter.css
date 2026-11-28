@@ -1,0 +1,25 @@
+body {
+  background-color: #000;
+}
+
+h1 {
+  line-height: 2;
+  color: #4ff;
+  font-family: 'Jaldi', sans-serif;
+  font-size: min(200px, 13vw); /* se adapta a pantallas pequeñas */
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: center;
+  margin: 6%;
+}
+
+p {
+  letter-spacing: 2px;
+  line-height: 1.2;
+  font-family: 'Roboto', sans-serif;
+  color: #8a8a8a;
+  font-size: 11px;
+  text-align: justify;
+  text-align-last: left;
+  margin: 6%;
+}
