@@ -67,6 +67,11 @@
 
   window.gbBg = { get: load, set: set, apply: apply, reset: function () { set(null); } };
 
-  apply(load());
+  // Cada vez que se carga la web (página de nivel superior, no un marco) se elige un color RGB aleatorio.
+  // Los marcos (menú y contenido) y las páginas que se abren dentro de ellos usan ese mismo color.
+  function randomRgb() { return [0, 0, 0].map(function () { return Math.floor(Math.random() * 256); }); }
+  var framed = false;
+  try { framed = window.top !== window; } catch (e) { framed = true; }
+  if (!framed) { var rnd = randomRgb(); save(rnd); apply(rnd); } else { apply(load()); }
   window.addEventListener('storage', function (e) { if (e.key === KEY) apply(load()); });
 })();
