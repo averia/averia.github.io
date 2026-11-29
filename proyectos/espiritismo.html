@@ -1,24 +1,95 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 	<meta charset="utf-8">
 	<title>espiritisme</title>
-
-	<link rel="stylesheet" href="../imatges/espiritisme/espiritisme.css">
-<style>
-		html{
-			background:url('../imatges/espiritisme/NUMEROS.jpg') no-repeat center center fixed;
-			-webkit-background-size:cover;
-			-moz-background-size:cover;
-			-o-background-size:cover;
-			background-size:cover;
-			}
-</style>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="../colorfondo.js"></script>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<style>
+		/* Tablero de ouija. Los colores por defecto son los del tablero original (gris oscuro y letras blancas);
+		   el selector de color de la web (colorfondo.js) los cambia y ajusta el color de las letras. */
+		html, body { margin: 0; padding: 0; height: 100%; }
+		html { background: #4c4c4c; color: #fff; }
+		body { box-sizing: border-box; padding-top: 45px; overflow: hidden; background: transparent; }
+		@media only screen and (max-width: 650px) { body { padding-top: 110px; } }
+		#tablero {
+			display: block; width: 100%; height: 100%;
+			cursor: url(../imatges/espiritisme/got.png), pointer;
+			touch-action: none; user-select: none; -webkit-user-select: none;
+		}
+		#tablero text {
+			fill: currentColor; font-family: Helvetica, Arial, sans-serif; font-weight: bold;
+			text-anchor: middle; dominant-baseline: central;
+		}
+		#vaso {
+			position: fixed; left: 0; top: 0; width: 100px; height: 100px; margin: 0;
+			pointer-events: none; display: none; z-index: 5;
+		}
+	</style>
+	<script src="../colorfondo.js"></script>
 </head>
 <body>
-	<div class="box"></div>
+	<svg id="tablero" role="img" aria-label="Tablero de ouija: números del 0 al 9, SÍ, NO y el abecedario"></svg>
+	<img id="vaso" src="../imatges/espiritisme/got.png" alt="">
+	<script>
+	(function () {
+		// Orden de las letras, igual que en el tablero original (sentido horario desde el 0, a la izquierda).
+		var items = ['0','1','2','3','4','5','6','7','8','9','SI','A','B','C','D','E','F','G','H','I','?',
+		             'J','K','L','M','N','Ñ','O','P','NO','Q','R','S','T','U','V','W','X','Y','Z'];
+		var NS = 'http://www.w3.org/2000/svg';
+		var svg = document.getElementById('tablero');
+
+		function build() {
+			var w = svg.clientWidth, h = svg.clientHeight;
+			if (!w || !h) return;
+			svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+			while (svg.firstChild) svg.removeChild(svg.firstChild);
+			// El tamaño de letra depende del perímetro disponible, así que se adapta a vertical y a horizontal.
+			var fs = Math.max(14, Math.min(w, h) * 0.075);
+			var pad = fs * 1.1;
+			var cx = w / 2, cy = h / 2, rx = Math.max(10, w / 2 - pad), ry = Math.max(10, h / 2 - pad);
+			// Si la elipse es muy estrecha, las letras se solapan: se reduce el tamaño para que quepan.
+			var perimetro = Math.PI * (3 * (rx + ry) - Math.sqrt((3 * rx + ry) * (rx + 3 * ry)));
+			fs = Math.min(fs, perimetro / items.length * 0.62);
+			// Reparto a distancia uniforme sobre el perímetro (con una elipse estrecha, repartir por ángulo apelmazaría arriba y abajo).
+			var N = 2000, acum = [0], px = rx * Math.cos(-Math.PI / 2), py = ry * Math.sin(-Math.PI / 2);
+			for (var k = 1; k <= N; k++) {
+				var ak = -Math.PI / 2 + k / N * 2 * Math.PI, qx = rx * Math.cos(ak), qy = ry * Math.sin(ak);
+				acum.push(acum[k - 1] + Math.sqrt((qx - px) * (qx - px) + (qy - py) * (qy - py))); px = qx; py = qy;
+			}
+			var total = acum[N], j = 0;
+			function angulo(dist) {                     // distancia recorrida desde la parte de arriba -> ángulo
+				dist = ((dist % total) + total) % total;
+				while (j > 0 && acum[j] > dist) j--;
+				while (j < N - 1 && acum[j + 1] < dist) j++;
+				var f = (dist - acum[j]) / ((acum[j + 1] - acum[j]) || 1);
+				return -Math.PI / 2 + (j + f) / N * 2 * Math.PI;
+			}
+			for (var i = 0; i < items.length; i++) {
+				var a = angulo((i - 10) * total / items.length);   // SI queda arriba
+				var x = cx + rx * Math.cos(a), y = cy + ry * Math.sin(a);
+				var rot = Math.atan2(Math.sin(a) / ry, Math.cos(a) / rx) * 180 / Math.PI + 90;
+				var t = document.createElementNS(NS, 'text');
+				t.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + rot.toFixed(1) + ')');
+				t.setAttribute('font-size', (items[i].length > 1 ? fs * 0.9 : fs).toFixed(1));   // SI y NO, algo más pequeños para que no se apelmacen
+				t.textContent = items[i];
+				svg.appendChild(t);
+			}
+		}
+		build();
+		window.addEventListener('resize', build);
+		window.addEventListener('orientationchange', function () { setTimeout(build, 200); });
+
+		// En pantallas táctiles no hay cursor: el vaso sigue al dedo.
+		var vaso = document.getElementById('vaso');
+		function mover(e) {
+			var t = e.touches && e.touches[0]; if (!t) return;
+			vaso.style.display = 'block';
+			vaso.style.transform = 'translate(' + (t.clientX - 50) + 'px,' + (t.clientY - 50) + 'px)';
+			e.preventDefault();
+		}
+		svg.addEventListener('touchstart', mover, { passive: false });
+		svg.addEventListener('touchmove', mover, { passive: false });
+	})();
+	</script>
 </body>
 </html>
-
