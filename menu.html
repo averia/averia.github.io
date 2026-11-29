@@ -68,16 +68,20 @@
       text-align: center;
       white-space: nowrap;
     }
-    /* En el móvil comparte fila con la @ para que el menú no crezca */
+    /* En el móvil: fila 1 = flechas y primer desplegable; fila 2 = contador a la izquierda del segundo
+       desplegable; fila 3 = deslizadores RGB y @. */
     @media only screen and (max-width: 650px) {
-      #form th.celda-contador {
-        position: absolute;
-        left: 6px;
-        top: 66px;
-        width: auto !important;
-        margin: 0;
+      #form tr {
+        display: grid !important;
+        grid-template-columns: 1fr auto auto 1fr;
+        align-items: center;
       }
-      #contador { font-size: 13px; margin: 0; }
+      #form th { width: auto !important; margin: 0 0 5px; }
+      #form tr > th:nth-child(2) { grid-column: 1 / -1; grid-row: 1; }
+      #form th.celda-contador { grid-column: 2; grid-row: 2; text-align: right; padding-right: 6px; }
+      #form tr > th:nth-child(3) { grid-column: 3; grid-row: 2; text-align: left; }
+      #form tr > th:nth-child(4) { grid-column: 1 / -1; grid-row: 3; }
+      #contador { font-size: 13px; margin: 0; min-width: 7.5em; }
     }
   </style>
   <script type="module" src="contador/counter.js"></script>
