@@ -29,7 +29,7 @@
       'html,body{background-color:' + B + ' !important;background-image:none !important}',
       'body.menu-body{background:linear-gradient(to bottom,' + B + ' 0%,' + rgba0 + ' 100%) !important}',
       'table,tbody,tr,td,th,[bgcolor]{background-color:transparent !important}',
-      'body,p,td,th,span,div,em,strong,b,i,li,h1,h2,h3,h4,h5,h6,small,label,font,.galleryItem,.galleryItem:hover{color:' + F + ' !important}',
+      'body,p,td,th,span:not([id]),div,em,strong,b,i,li,h1,h2,h3,h4,h5,h6,small,label,font,.galleryItem,.galleryItem:hover{color:' + F + ' !important}',
       'a,a:link,a:visited{color:' + L + ' !important}',
       'a:hover,a:active{color:' + B + ' !important;background-color:' + F + ' !important}',
       'canvas#hb{mix-blend-mode:' + (dark ? 'normal' : 'multiply') + '}'
