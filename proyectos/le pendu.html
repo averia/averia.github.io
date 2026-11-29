@@ -5,6 +5,7 @@
 <title>le pendu</title>
 <link href="../gb.css" rel="stylesheet" type="text/css" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="../colorfondo.js"></script>
 </head>
 <body bgcolor="#ffffff">
 <table border="0" align="center">
@@ -86,7 +87,7 @@
             ['Subiendo:', subiendo],
             ['Resisten.:', resistencia]
           ];
-          ctx.fillStyle = '#000'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+          ctx.fillStyle = getComputedStyle(document.body).color; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
           for (var i = 0; i < rows.length; i++) {
             var y = 268.7 + i * 24;
             ctx.font = 'bold 11px Arial, Helvetica, sans-serif'; ctx.fillText(rows[i][0], 580 + PDX, y);
@@ -95,8 +96,7 @@
         }
         function draw() {
           ctx.clearRect(0, 0, W, H);
-          ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
-          ctx.save(); ctx.translate(OFFX, 0);
+                    ctx.save(); ctx.translate(OFFX, 0);
           ctx.drawImage(img.fondo, 228.45, 6.85, 343.1, 614.3);
           ctx.save();
           ctx.translate(ORIGEN.x, ORIGEN.y); ctx.rotate(rot * Math.PI / 180); ctx.scale(0.8, 0.8);
