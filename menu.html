@@ -46,8 +46,14 @@
     }
     //-->
   </script>
+  <style type="text/css">
+    #rgbbox input[type=range] { width: 54px; height: 14px; margin: 0 1px; vertical-align: middle; cursor: pointer; }
+    #cr { accent-color: #d32f2f; } #cg { accent-color: #2e9e3e; } #cb { accent-color: #2f5fe0; }
+    #rgbbox a { padding: 0 3px; }
+  </style>
   <link href="gb.css" rel="stylesheet" type="text/css" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="colorfondo.js"></script>
   <link href="https://fonts.googleapis.com/css?family=Jaldi:700&display=swap" rel="stylesheet">
   <style type="text/css">
     #contador {
@@ -138,12 +144,31 @@
               <option value="proyectos/orsini.html">orsini</option>
               <option value="cv.html">cv</option>
             </select></th>
-          <th width="44" scope="col"><a href="mailto:guibayo@gmail.com" target="_blank" class="style1">@</a></th>
+          <th scope="col" align="left" class="Estilo1" style="white-space:nowrap">
+            <span id="rgbbox" title="Color de fondo (RGB)">
+              <input type="range" id="cr" min="0" max="255" value="255" aria-label="Rojo" title="Rojo" />
+              <input type="range" id="cg" min="0" max="255" value="255" aria-label="Verde" title="Verde" />
+              <input type="range" id="cb" min="0" max="255" value="255" aria-label="Azul" title="Azul" />
+              <a href="#" id="creset" title="Restablecer color de fondo" aria-label="Restablecer color de fondo" style="text-decoration:none">&#8634;</a>
+            </span>
+            <a href="mailto:guibayo@gmail.com" target="_blank" class="style1">@</a>
+          </th>
         </tr>
       </table>
       <p class="Estilo1">&nbsp;</p>
     </div>
   </form>
+  <script type="text/javascript">
+    (function () {
+      var r = document.getElementById('cr'), g = document.getElementById('cg'), b = document.getElementById('cb');
+      function show(c) { c = c || [255, 255, 255]; r.value = c[0]; g.value = c[1]; b.value = c[2]; }
+      function change() { window.gbBg.set([+r.value, +g.value, +b.value]); }
+      [r, g, b].forEach(function (el) { el.addEventListener('input', change); });
+      document.getElementById('creset').addEventListener('click', function (e) { e.preventDefault(); window.gbBg.reset(); show(null); });
+      show(window.gbBg.get());
+      window.addEventListener('storage', function () { show(window.gbBg.get()); });
+    })();
+  </script>
 </body>
 
 </html>
