@@ -111,3 +111,16 @@ a:not(:has(img)):hover, a:not(:has(img)):active, #form a:hover, #form a:active {
 	margin: -4px -8px;
 	border-radius: 3px;
 }
+
+/* Galería: toda la ficha (imagen y texto) es un enlace. Al pasar el ratón, o al enfocarla con el teclado,
+   el texto toma la misma pastilla sólida que los enlaces de texto. */
+.galleryItem a { display: block; text-decoration: none; }
+.galleryItem a img { display: block; }
+.galleryItem a p { display: inline-block; margin-top: 4px; }
+.galleryItem a:hover p, .galleryItem a:focus-visible p {
+	background: var(--gb-fg, #000);
+	color: var(--gb-bg, #fff) !important;
+	padding: 4px 8px;
+	margin: 0 -8px -4px;
+	border-radius: 3px;
+}
