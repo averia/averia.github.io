@@ -50,6 +50,20 @@
     #rgbbox input[type=range] { width: 54px; height: 14px; margin: 0 1px; vertical-align: middle; cursor: pointer; }
     #cr { accent-color: #d32f2f; } #cg { accent-color: #2e9e3e; } #cb { accent-color: #2f5fe0; }
     #rgbbox a { padding: 0 3px; }
+    /* Flechas, ↺ y @: la caja de la pastilla es siempre la misma (solo cambia el fondo al pasar el ratón),
+       más pequeña y separada del desplegable para que no se solape, y con el símbolo centrado en la pastilla
+       y en vertical con el desplegable (el relleno desigual corrige el desnivel propio de la flecha). */
+    #form a.flecha, #form #rgbbox a, #form a.arroba,
+    #form a.flecha:hover, #form a.flecha:active, #form #rgbbox a:hover, #form #rgbbox a:active,
+    #form a.arroba:hover, #form a.arroba:active {
+      display: inline-block; vertical-align: middle; line-height: 1; border-radius: 3px;
+    }
+    #form a.flecha, #form a.flecha:hover, #form a.flecha:active { padding: 1.4px 6px 4.6px; margin: 0 7px; position: relative; top: -1px; }
+    #form #rgbbox a, #form a.arroba, #form #rgbbox a:hover, #form #rgbbox a:active,
+    #form a.arroba:hover, #form a.arroba:active { padding: 3px 5px; margin: 0 2px; }
+    @media only screen and (max-width: 650px) {
+      #form a.flecha, #form a.flecha:hover, #form a.flecha:active { padding: 2px 6px 4px; position: relative; top: -1.3px; }
+    }
   </style>
   <link href="gb.css" rel="stylesheet" type="text/css" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -94,7 +108,7 @@
         <tr>
           <th scope="col" class="celda-contador"><span id="contador">–:–:–:–:–</span></th>
           <th align="left" scope="col">
-            <a href="#" onclick="navigateProjects(-1); return false;" class="Estilo1" style="text-decoration:none;">&larr;</a>
+            <a href="#" onclick="navigateProjects(-1); return false;" class="Estilo1 flecha" style="text-decoration:none;" aria-label="Anterior">&larr;</a>
             <select name="proyectos2" id="proyectos2" size="1" class="Estilo1"
               onchange="MM_jumpMenu('parent.frames[\'main\']',this,0)">
               <option value="main.html">&lt;-----------------------&gt;</option>
@@ -140,7 +154,7 @@
               <option value="proyectos/mirrorvamp.html">espejo para vampiros</option>
               <option value="proyectos/espiritismo.html">espiritismo</option>
             </select>
-            <a href="#" onclick="navigateProjects(1); return false;" class="Estilo1" style="text-decoration:none;">&rarr;</a>
+            <a href="#" onclick="navigateProjects(1); return false;" class="Estilo1 flecha" style="text-decoration:none;" aria-label="Siguiente">&rarr;</a>
           </th>
           <th align="left" scope="col"><select name="jumpMenu" class="Estilo1" id="jumpMenu"
               onchange="MM_jumpMenu('parent.frames[\'main\']',this,0)">
@@ -155,7 +169,7 @@
               <input type="range" id="cb" min="0" max="255" value="255" aria-label="Azul" title="Azul" />
               <a href="#" id="creset" title="Restablecer color de fondo" aria-label="Restablecer color de fondo" style="text-decoration:none">&#8634;</a>
             </span>
-            <a href="mailto:guibayo@gmail.com" target="_blank" class="style1">@</a>
+            <a href="mailto:guibayo@gmail.com" target="_blank" class="style1 arroba">@</a>
           </th>
         </tr>
       </table>
