@@ -187,3 +187,11 @@ body:not(.menu-body) table table[width="200"] {
     margin: 20px auto !important;
     display: table !important;
 }
+
+/* Pastilla de los enlaces al pasar el ratón: más holgada que el texto y sin mover nada de la página
+   (el margen negativo compensa el relleno). No afecta a los enlaces que envuelven imágenes. */
+a:not(:has(img)):hover, a:not(:has(img)):active, #form a:hover, #form a:active {
+	padding: 4px 8px;
+	margin: -4px -8px;
+	border-radius: 3px;
+}

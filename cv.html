@@ -39,6 +39,14 @@ a:active {
     background-color: #FF0000;
 }
 .Estilo12 {font-family: Arial, Helvetica, sans-serif; font-size: 10px; }
+/* Pastilla de los enlaces al pasar el ratón: más holgada que el texto y sin mover nada de la página
+   (el margen negativo compensa el relleno). No afecta a los enlaces que envuelven imágenes. */
+a:not(:has(img)):hover, a:not(:has(img)):active, #form a:hover, #form a:active {
+  padding: 4px 8px;
+  margin: -4px -8px;
+  border-radius: 3px;
+}
+
 .Estilo11 {font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 10px; }
 .style1 {font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 10px; font-weight: bold; }
 -->
