@@ -200,3 +200,10 @@ a:not(:has(img)):hover, a:not(:has(img)):active, #form a:hover, #form a:active {
    que el centro de la línea, así que se reparte el relleno de forma desigual para que la pastilla las centre. */
 a[href$="main.html"]:hover, a[href$="main.html"]:active { padding: 5.3px 8px 2.7px; margin: -5.3px -8px -2.7px; }
 table[width="200"] a:not([href$="main.html"]):hover, table[width="200"] a:not([href$="main.html"]):active { padding: 2px 8px 6px; margin: -2px -8px -6px; }
+
+/* Móvil: las celdas se apilan al 100% de ancho y algunas llevan relleno propio; con "box-sizing: border-box"
+   el ancho incluye el relleno y la página no se desplaza en horizontal. */
+@media only screen and (max-width: 650px) {
+	table, tbody, tr, td, th { box-sizing: border-box; }
+	td[style*="padding"] { padding-left: 16px !important; padding-right: 16px !important; }
+}
