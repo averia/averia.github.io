@@ -119,9 +119,12 @@ a:not(:has(img)):hover, a:not(:has(img)):active, #form a:hover, #form a:active {
 .galleryItem a img { display: block; }
 .galleryItem a p {
 	display: inline-block; box-sizing: border-box; max-width: 100%;
-	margin: 2px 0 0; padding: 4px 8px; border-radius: 3px;
+	margin: 4px 0 0; padding: 4px 8px; border-radius: 3px;
 }
 .galleryItem a:hover p, .galleryItem a:focus-visible p {
 	background: var(--gb-fg, #000);
 	color: var(--gb-bg, #fff) !important;
 }
+
+/* Al pasar el ratón (o enfocar con el teclado) la miniatura invierte sus colores, como "Invertir" en Photoshop. */
+.galleryItem a:hover img, .galleryItem a:focus-visible img { filter: invert(1); }
