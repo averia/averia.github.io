@@ -195,3 +195,8 @@ a:not(:has(img)):hover, a:not(:has(img)):active, #form a:hover, #form a:active {
 	margin: -4px -8px;
 	border-radius: 3px;
 }
+
+/* Ajuste óptico en las flechas de navegación de las fichas: el símbolo ∀ queda más alto y las flechas más bajas
+   que el centro de la línea, así que se reparte el relleno de forma desigual para que la pastilla las centre. */
+a[href$="main.html"]:hover, a[href$="main.html"]:active { padding: 5.3px 8px 2.7px; margin: -5.3px -8px -2.7px; }
+table[width="200"] a:not([href$="main.html"]):hover, table[width="200"] a:not([href$="main.html"]):active { padding: 2px 8px 6px; margin: -2px -8px -6px; }
