@@ -51,6 +51,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}td{border-top:1px solid
 .confirm{border:1px solid var(--warn);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px}
 .check{display:flex;gap:8px;align-items:flex-start;font-size:13px}
 ul{margin:0;padding-left:18px;font-size:13px}a{color:var(--accent)}
+body.framed{padding-top:60px}@media(max-width:650px){body.framed{padding-top:122px}}
 .msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
 </style>
 
@@ -1171,6 +1172,8 @@ if (['127.0.0.1', 'localhost'].includes(location.hostname)) api('/api/status').t
   if (!s.avrdude) say('La app local no encuentra avrdude 6.4 o posterior.', 'bad');
 }).catch(() => {});
 
+// dentro del marco de guillembayo.net el menu tapa la parte de arriba
+if (window.self !== window.top) document.body.classList.add('framed');
 $('count').textContent = ITEMS.filter(i => i.std).length;
 buildModule(); boardUi(); labels(); renderList();
 select(ITEMS.find(i => i.id === 'AC24_SimpleVCO_4921' && i.std) || ITEMS.find(i => i.std));
