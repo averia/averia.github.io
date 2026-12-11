@@ -13,17 +13,9 @@
   <script type="text/javascript">
     <!--
     function MM_jumpMenu(targ,selObj,restore){ //v3.0
-      var v = selObj.options[selObj.selectedIndex].value;
-      if (isExternal(v)) { // se abre en otra pestaña y el marco no cambia
-        window.open(v, '_blank');
-        selObj.selectedIndex = currentProjectIndex();
-        return;
-      }
       eval(targ+".location='"+selObj.options[selObj.selectedIndex].value+"'");
       if (restore) selObj.selectedIndex=0;
     }
-
-    function isExternal(v) { return /^contador\//.test(v); }
 
     function currentProjectIndex() {
       var sel = document.getElementById('proyectos2');
@@ -47,7 +39,6 @@
     function navigateProjects(direction) {
       var sel = document.getElementById('proyectos2');
       var newIndex = currentProjectIndex() + direction;
-      while (sel.options[newIndex] && isExternal(sel.options[newIndex].value)) newIndex += direction;
       if (newIndex >= 0 && newIndex < sel.options.length) {
         sel.selectedIndex = newIndex;
         MM_jumpMenu('parent.frames[\'main\']', sel, 0);
@@ -115,7 +106,7 @@
     <div align="center">
       <table border="0" align="center">
         <tr>
-          <th scope="col" class="celda-contador"><span id="contador">–:–:–:–:–</span></th>
+          <th scope="col" class="celda-contador"><a href="main.html" target="main" class="Estilo1 flecha" style="text-decoration:none;" aria-label="Volver a las miniaturas">&Delta;</a><span id="contador">–:–:–:–:–</span></th>
           <th align="left" scope="col">
             <a href="#" onclick="navigateProjects(-1); return false;" class="Estilo1 flecha" style="text-decoration:none;" aria-label="Anterior">&larr;</a>
             <select name="proyectos2" id="proyectos2" size="1" class="Estilo1"
