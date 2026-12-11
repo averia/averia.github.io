@@ -13,9 +13,17 @@
   <script type="text/javascript">
     <!--
     function MM_jumpMenu(targ,selObj,restore){ //v3.0
+      var v = selObj.options[selObj.selectedIndex].value;
+      if (isExternal(v)) { // se abre en otra pestaña y el marco no cambia
+        window.open(v, '_blank');
+        selObj.selectedIndex = currentProjectIndex();
+        return;
+      }
       eval(targ+".location='"+selObj.options[selObj.selectedIndex].value+"'");
       if (restore) selObj.selectedIndex=0;
     }
+
+    function isExternal(v) { return /^contador\//.test(v); }
 
     function currentProjectIndex() {
       var sel = document.getElementById('proyectos2');
@@ -39,6 +47,7 @@
     function navigateProjects(direction) {
       var sel = document.getElementById('proyectos2');
       var newIndex = currentProjectIndex() + direction;
+      while (sel.options[newIndex] && isExternal(sel.options[newIndex].value)) newIndex += direction;
       if (newIndex >= 0 && newIndex < sel.options.length) {
         sel.selectedIndex = newIndex;
         MM_jumpMenu('parent.frames[\'main\']', sel, 0);
@@ -117,6 +126,7 @@
               <option value="proyectos/blink.html">pesta&ntilde;eo en Mi bemol</option>
               <option value="proyectos/reverse.html">del rev&eacute;s</option>
               <option value="proyectos/cacerolada.html">cacerolada autómata</option>
+              <option value="contador/">counter</option>
               <option value="proyectos/parasit.html">% parasit</option>
               <option value="proyectos/thelemin.html">thelemin</option>
               <option value="proyectos/anis y huevos.html">anís y huevos</option>
