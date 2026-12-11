@@ -23,3 +23,10 @@ p {
   text-align-last: left;
   margin: 6%;
 }
+
+/* En el móvil el menú superior de la web mide 110px y tapa la parte de arriba de la página */
+@media (max-width: 650px) {
+  body {
+    padding-top: 110px;
+  }
+}
