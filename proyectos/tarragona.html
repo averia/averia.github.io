@@ -1,91 +1,100 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<!DOCTYPE html>
+<html lang="es">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
 <title>tarragona</title>
-
 <link href="../gb.css" rel="stylesheet" type="text/css" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  main { max-width: 1200px; margin: 24px auto; padding: 0 16px; }
+  .obra { margin-bottom: 36px; }
+  /* Imagen a la izquierda y vídeo a la derecha. Cada columna mide en proporción a su formato,
+     así las dos quedan a la misma altura. */
+  .media { display: grid; gap: 12px; align-items: center; }
+  .obra .media img, .obra .media iframe { width: 100% !important; margin: 0 !important; }
+  .obra .media iframe { aspect-ratio: 16 / 9; }
+  .textos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+  /* Al lado de la imagen (sin vídeo) los dos idiomas van uno encima del otro */
+  .media .textos { grid-template-columns: 1fr; margin-top: 0; }
+  .textos p { margin: 0 0 4px; }
+  .nav table { margin: 0 auto; }
+  .nav tr { display: table-row !important; }
+  .nav table, .nav tbody { display: table !important; width: 200px !important; }
+  .nav td { display: table-cell !important; width: auto !important; }
+  @media (max-width: 650px) {
+    .media { grid-template-columns: minmax(0, 1fr) !important; }
+  }
+</style>
 <script src="../colorfondo.js"></script>
 </head>
 
 <body>
-<table width="1000" border="0" align="center" cellpadding="10" cellspacing="0">
-  <tr>
-    <td align="center" bgcolor="#FFFFFF" class="Estilo1"></td>
-  </tr>
-  <tr>
-    <td align="center" bgcolor="#FFFFFF" class="Estilo1"><img src="../imatges/tarragona/record_d-asco.jpg" width="1000" height="auto" alt="record d&rsquo;Asc&oacute;" longdesc="../imatges/tarragona/record_d-asco.jpg" style="max-width: 100%; height: auto;" /></td>
-  </tr>
-  <tr>
-    <td align="left" bgcolor="#FFFFFF" style="padding: 20px 50px;">
-      <p class="title">Record d&rsquo;Asc&oacute;</p>
-      <p class="text">2015</p>
-      <p class="text">Ashtray souvenir of the Asc&oacute;&rsquo;s nuclear reactor.</p>
-      <p class="text">&nbsp;</p>
-      <p>&nbsp;</p>
-      <p class="titulo">Record d&rsquo;Asc&oacute;</p>
-      <p class="texto">2015</p>
-      <p class="texto"><br />
-        Cenicero recuerdo del reactor nuclear de Asc&oacute;.</p>
-      <p class="texto">&nbsp;</p>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" bgcolor="#FFFFFF">
-      <iframe loading="lazy" src="https://player.vimeo.com/video/124857050?title=0&byline=0&portrait=0" width="1000" height="562" frameborder="0" allowfullscreen style="width: 1000px; max-width: 100%; aspect-ratio: 16/9;"></iframe>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" bgcolor="#FFFFFF"><img src="../imatges/tarragona/ou.jpg" width="1000" height="auto" alt="ou" longdesc="../imatges/tarragona/ou.jpg" style="max-width: 100%; height: auto;" /></td>
-  </tr>
-  <tr>
-    <td align="left" bgcolor="#FFFFFF" style="padding: 20px 50px;">
-      <p class="title">Egg</p>
-      <p class="text">2015</p>
-      <p class="text">Radioactive egg.</p>
-      <p class="text">&nbsp;</p>
-      <p>&nbsp;</p>
-      <p class="titulo">Ou</p>
-      <p class="texto">2015</p>
-      <p class="texto">Huevo radioactivo.</p>
-      <p class="texto">&nbsp;</p>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" bgcolor="#FFFFFF">
-      <iframe loading="lazy" src="https://player.vimeo.com/video/133859130?title=0&byline=0&portrait=0" width="1000" height="562" frameborder="0" allowfullscreen style="width: 1000px; max-width: 100%; aspect-ratio: 16/9;"></iframe>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" bgcolor="#FFFFFF"><img src="../imatges/tarragona/platja_de_l-almadrava.jpg" width="1000" height="auto" alt="platja de l&rsquo;Almadrava" longdesc="../imatges/tarragona/platja_de_l-almadrava.jpg" style="max-width: 100%; height: auto;" /></td>
-  </tr>
-  <tr>
-    <td align="left" bgcolor="#FFFFFF" style="padding: 20px 50px;">
-      <p class="title">Almadrava's beach</p>
-      <p class="text">2015</p>
-      <p class="text">Slide of Almadrava beach with the Vandell&oacute;s nuclear plant in the background.</p>
-      <p class="text">&nbsp;</p>
-      <p>&nbsp;</p>
-      <p class="titulo">Platja de l&rsquo;Almadrava</p>
-      <p class="texto">2015</p>
-      <p class="texto">Diapositiva de la playa de la Almadraba con la central nuclear de Vandell&oacute;s al fondo.</p>
-      <p class="texto">&nbsp;</p>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" bgcolor="#FFFFFF">&nbsp;</td>
-  </tr>
-  <tr>
-    <td align="center" bgcolor="#FFFFFF"><table width="200" border="0">
+<main>
+  <section class="obra">
+    <div class="media" style="grid-template-columns: minmax(0, 0.755fr) minmax(0, 1.778fr)">
+      <img src="../imatges/tarragona/record_d-asco.jpg" alt="record d&rsquo;Asc&oacute;" />
+      <iframe loading="lazy" src="https://player.vimeo.com/video/124857050?title=0&byline=0&portrait=0" title="Record d&rsquo;Asc&oacute;" frameborder="0" allowfullscreen></iframe>
+    </div>
+    <div class="textos">
+      <div>
+        <p class="title">Record d&rsquo;Asc&oacute;</p>
+        <p class="text">2015</p>
+        <p class="text">Ashtray souvenir of the Asc&oacute;&rsquo;s nuclear reactor.</p>
+      </div>
+      <div>
+        <p class="titulo">Record d&rsquo;Asc&oacute;</p>
+        <p class="texto">2015</p>
+        <p class="texto">Cenicero recuerdo del reactor nuclear de Asc&oacute;.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="obra">
+    <div class="media" style="grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.778fr)">
+      <img src="../imatges/tarragona/ou.jpg" alt="ou" />
+      <iframe loading="lazy" src="https://player.vimeo.com/video/133859130?title=0&byline=0&portrait=0" title="Ou" frameborder="0" allowfullscreen></iframe>
+    </div>
+    <div class="textos">
+      <div>
+        <p class="title">Egg</p>
+        <p class="text">2015</p>
+        <p class="text">Radioactive egg.</p>
+      </div>
+      <div>
+        <p class="titulo">Ou</p>
+        <p class="texto">2015</p>
+        <p class="texto">Huevo radioactivo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="obra">
+    <div class="media" style="grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr)">
+      <img src="../imatges/tarragona/platja_de_l-almadrava.jpg" alt="platja de l&rsquo;Almadrava" />
+      <div class="textos">
+        <div>
+          <p class="title">Almadrava&rsquo;s beach</p>
+          <p class="text">2015</p>
+          <p class="text">Slide of Almadrava beach with the Vandell&oacute;s nuclear plant in the background.</p>
+        </div>
+        <div>
+          <p class="titulo">Platja de l&rsquo;Almadrava</p>
+          <p class="texto">2015</p>
+          <p class="texto">Diapositiva de la playa de la Almadraba con la central nuclear de Vandell&oacute;s al fondo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="nav">
+    <table width="200" border="0">
       <tr>
         <td><a href="anis y huevos.html" target="main">&larr;</a></td>
-        <td align="center"><a href="../main.html" >&forall;</a></td>
+        <td align="center"><a href="../main.html">&forall;</a></td>
         <td align="right"><a href="midi_tinto.html" target="main">&rarr;</a></td>
       </tr>
-    </table></td>
-  </tr>
-</table>
-<div align="center"></div>
+    </table>
+  </nav>
+</main>
 </body>
 </html>
